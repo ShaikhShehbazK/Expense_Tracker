@@ -5,7 +5,7 @@ const cookieParser = require("cookie-parser");
 const passport = require("passport");
 const dotenv = require("dotenv");
 const mongoose = require("mongoose");
-
+const userAuthRouter = require("./routes/userAuthRoute");
 dotenv.config();
 
 const app = express();
@@ -26,12 +26,7 @@ app.use(cookieParser());
 app.use(passport.initialize());
 
 // Health Check Route
-app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Expense Tracker API is running 🚀",
-  });
-});
+app.use("/", userAuthRouter);
 
 // Routes
 // const authRoutes = require("./routes/authRoutes");
